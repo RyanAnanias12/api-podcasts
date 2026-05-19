@@ -1,21 +1,41 @@
-# Podcast Manager
+# 🎧 Podcast Manager
 
-## Descrição
+## 📌 Sobre o projeto
 
-O Podcast Manager é uma aplicação inspirada no estilo da Netflix, que permite centralizar diferentes episódios de podcasts separados por categoria. Este projeto visa facilitar o acesso e a organização de episódios de podcasts em formato de vídeo, proporcionando uma experiência de navegação intuitiva e agradável para os usuários.
+O **Podcast Manager** é uma API inspirada em plataformas de streaming como a Netflix, voltada para a organização e centralização de episódios de podcasts em formato de vídeo.
 
-## Funcionalidades
+A ideia do projeto é simular uma experiência moderna de catálogo de podcasts, onde os usuários podem explorar episódios de forma organizada, filtrada e categorizada — como se estivessem navegando em um serviço de streaming exclusivo para podcasts 🎬🎧.
 
-- **Listar os episódios de podcasts em sessões de categorias:** Os episódios são organizados em categorias como saúde, bodybuilder, mentalidade e humor, permitindo aos usuários explorar facilmente os conteúdos disponíveis.
-- **Filtrar episódios por nome de podcast:** Os usuários podem realizar buscas específicas por nome de podcast, facilitando o acesso aos episódios desejados.
+---
 
-## Implementação
+## 🚀 Funcionalidades
 
-### Listar os episódios de podcasts em sessões de categorias
+- 📂 Listagem de episódios organizados por categorias (ex: saúde, esporte, mentalidade, humor)
+- 🔎 Filtro de episódios por nome do podcast
+- 🎯 Estrutura preparada para expansão (novos filtros, busca avançada, recomendações)
+
+---
+
+## 🎬 Como funciona (estilo streaming de podcasts)
+
+Os episódios são exibidos como um catálogo de mídia, contendo informações como:
+
+- Nome do podcast
+- Episódio
+- Thumbnail de capa
+- Link do vídeo (YouTube)
+- Categorias associadas
+
+---
+
+## 📡 Endpoints
+
+### 📺 Listar todos os episódios por categoria
 
 - **Endpoint:** `GET /list`
-- **Descrição:** Retorna uma lista de episódios de podcasts organizados por categorias.
-- **Exemplo de resposta:**
+- **Descrição:** Retorna todos os episódios organizados em categorias, simulando uma “homepage de streaming”.
+
+#### 📦 Exemplo de resposta:
 
 ```json
 [
@@ -36,25 +56,27 @@ O Podcast Manager é uma aplicação inspirada no estilo da Netflix, que permite
     "categories": ["esporte", "corrida"]
   }
 ]
-```
 
-### Filtrar episódios por nome de podcast
+🔎 Filtrar episódios por podcast
+Endpoint: GET /episode?podcastName={nome}
+Descrição: Retorna todos os episódios de um podcast específico.
+📌 Exemplo de requisição:
+GET /episode?podcastName=flow
+🧰 Tecnologias utilizadas
+🟦 TypeScript — tipagem e robustez no código
+⚙️ Node.js — execução do servidor
+📦 Tsup — build e empacotamento da aplicação
+⚡ Tsx — execução rápida de TypeScript em desenvolvimento
+🧩 @types/node — suporte de tipagem para Node.js
+▶️ Como executar o projeto
+# Clone o repositório
+git clone https://github.com/seu-usuario/podcast-manager.git
 
-- **Endpoint:** `GET /episode?podcastName={nome}`
-- **Descrição:** Retorna uma lista de episódios de podcast com base no nome do podcast fornecido.
-- **Exemplo de requisição:** `GET /episode?podcastName=flow`
+# Acesse a pasta
+cd podcast-manager
 
-## Tecnologias Utilizadas
+# Instale as dependências
+npm install
 
-- **[TypeScript](https://www.typescriptlang.org/):** Linguagem de programação utilizada para o desenvolvimento do projeto.
-- **[Tsup](https://github.com/egoist/tsup):** Ferramenta de construção e empacotamento para projetos TypeScript.
-- **[Tsx](https://github.com/egoist/tsx):** Compilador TypeScript que suporta a construção de projetos.
-- **[Node.js](https://nodejs.org/):** Ambiente de execução JavaScript que permite executar código JavaScript do lado do servidor.
-- **[@types/node](https://www.npmjs.com/package/@types/node):** Pacote de definições de tipos para Node.js para auxiliar no desenvolvimento com TypeScript.
-
-## Como Utilizar
-
-1. Clone este repositório.
-2. Instale as dependências usando `npm install`.
-3. Inicie o servidor executando `start:dev`.
-4. Acesse os endpoints fornecidos para listar os episódios de podcasts ou filtrá-los por nome de podcast.
+# Execute em modo desenvolvimento
+npm run start:dev
